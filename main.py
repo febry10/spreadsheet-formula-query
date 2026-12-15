@@ -36,9 +36,14 @@ CHECKLIST
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError(f"entry must be 1-1000 characters, got {len(ENTRY)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt differs from the intended text"
 
 
 if __name__ == "__main__":
